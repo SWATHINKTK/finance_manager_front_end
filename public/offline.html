@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Finances</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f1f1f6; --text: #1c1c21; --muted: #696971; --blue: #2a6bf0; --tint: rgb(42 107 240 / 10%); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0c0c0f; --text: #f4f4f6; --muted: #a0a0aa; --blue: #3f7cf5; --tint: rgb(63 124 245 / 18%); } }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: var(--bg); color: var(--text); font-family: ui-rounded, system-ui, sans-serif; }
+  main { max-width: 20rem; padding: 2rem; text-align: center; }
+  svg { width: 1.75rem; padding: 1.1rem; border-radius: 50%; background: var(--tint); color: var(--blue); }
+  h1 { margin: 1.25rem 0 .5rem; font-size: 1.35rem; }
+  p { margin: 0 0 1.75rem; color: var(--muted); line-height: 1.5; }
+  button { width: 100%; height: 3rem; border: 0; border-radius: 1.5rem; background: var(--blue); color: #fff; font: inherit; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0M5 12.86a10 10 0 0 1 5.17-2.69M19 12.86a10 10 0 0 0-2.01-1.52M2 8.82a15 15 0 0 1 4.18-2.64M22 8.82a15 15 0 0 0-11.29-3.76M2 2l20 20"/></svg>
+  <h1>Can't connect</h1>
+  <p>Check your internet and try again. If it still doesn't open, the app may be switched off for now.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+<script>
+  // Comes back by itself, whether the phone was offline or the app was switched off.
+  async function check() {
+    if (document.hidden) return;
+    try {
+      const r = await fetch("/api/health", { cache: "no-store", headers: { "ngrok-skip-browser-warning": "1" } });
+      if (r.ok) location.reload();
+    } catch { /* Still offline. */ }
+  }
+  setInterval(check, 4000);
+  addEventListener("online", check);
+  document.addEventListener("visibilitychange", check);
+</script>
+</body>
+</html>

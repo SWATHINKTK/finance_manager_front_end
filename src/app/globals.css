@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: ui-rounded, "SF Pro Rounded", var(--font-rounded), system-ui, sans-serif;
+  --font-heading: ui-rounded, "SF Pro Rounded", var(--font-rounded), system-ui, sans-serif;
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: 0.65rem;
+  --radius-xl: 0.8rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.75rem;
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #f1f1f6;
+  --foreground: #101014;
+  --card: #ffffff;
+  --card-foreground: #101014;
+  --popover: #ffffff;
+  --popover-foreground: #101014;
+  --primary: #2a6bf0;
+  --primary-foreground: #ffffff;
+  --secondary: #ebebf0;
+  --secondary-foreground: #1c1c21;
+  --muted: #efeff4;
+  --muted-foreground: #696971;
+  --accent: #e6eefd;
+  --accent-foreground: #1c1c21;
+  --destructive: #d62f2b;
+  --border: #e6e6ec;
+  --input: #dcdce4;
+  --ring: #6b9af5;
+  --chart-1: #257de0;
+  --chart-2: #008a17;
+  --chart-3: #ec4647;
+  --chart-4: #f47230;
+  --chart-5: #6a4ce2;
+  --radius: 0.875rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #4b4b53;
+  --sidebar-primary: #2a6bf0;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: #e6eefd;
+  --sidebar-accent-foreground: #1d56cc;
+  --sidebar-border: #e6e6ec;
+  --sidebar-ring: oklch(0.708 0 0);
+  /* Money colours, dark enough to read as text. */
+  --income: #1d7a35;
+  --expense: #d62f2b;
+  --warning: #a85600;
+}
+
+.dark {
+  --background: #0c0c0f;
+  --foreground: #f5f5f7;
+  --card: #1b1b1f;
+  --card-foreground: #f5f5f7;
+  --popover: #242429;
+  --popover-foreground: #f5f5f7;
+  --primary: #3a78f2;
+  --primary-foreground: #ffffff;
+  --secondary: #2c2c32;
+  --secondary-foreground: #f5f5f7;
+  --muted: #28282d;
+  --muted-foreground: #a3a3ad;
+  --accent: #1f2c47;
+  --accent-foreground: #f5f5f7;
+  --destructive: #ff6961;
+  --border: rgb(255 255 255 / 9%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: #6b9af5;
+  --chart-1: #338ced;
+  --chart-2: #00a888;
+  --chart-3: #eb6263;
+  --chart-4: #e76624;
+  --chart-5: #9887ef;
+  --sidebar: #141417;
+  --sidebar-foreground: #c3c3cb;
+  --sidebar-primary: #3a78f2;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: #1f2c47;
+  --sidebar-accent-foreground: #8fb4fb;
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --income: #5fd37a;
+  --expense: #ff7a72;
+  --warning: #ffb35c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Fields are tinted on white cards and white on grey sheets. */
+    --field: var(--muted);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* iPhones give date fields a fixed minimum width and centred text, which pushes them off the screen. */
+  input:is([type="date"], [type="time"], [type="month"]) {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
+  }
+  @media (pointer: coarse) {
+    /* Touching anywhere on the field opens the picker, so the small icon only takes space. */
+    input::-webkit-calendar-picker-indicator {
+      display: none;
+    }
+  }
+  option,
+  optgroup {
+    @apply bg-popover text-popover-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+[data-slot="dialog-content"] {
+  --field: var(--card);
+}
+
+/* The keypad makes room for the phone's own keyboard while a note is typed. */
+[data-slot="dialog-content"]:has(input[type="text"]:not([data-amount]):focus, textarea:focus) [data-pad] {
+  display: none;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
